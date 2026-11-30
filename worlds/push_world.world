@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="push_world">
+
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- 可以被推动的红方块 -->
+    <model name="red_block">
+      <pose>1 0 0.075 0 0 0</pose>
+
+      <link name="block_link">
+        <inertial>
+          <mass>0.2</mass>
+          <inertia>
+            <ixx>0.00075</ixx>
+            <iyy>0.00075</iyy>
+            <izz>0.00075</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+
+        <collision name="block_collision">
+          <geometry>
+            <box>
+              <size>0.15 0.15 0.15</size>
+            </box>
+          </geometry>
+        </collision>
+
+        <visual name="block_visual">
+          <geometry>
+            <box>
+              <size>0.15 0.15 0.15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 只显示、不参与碰撞的目标标记 -->
+    <model name="target">
+      <static>true</static>
+      <pose>2 0 0.003 0 0 0</pose>
+
+      <link name="target_link">
+        <visual name="target_visual">
+          <geometry>
+            <cylinder>
+              <radius>0.2</radius>
+              <length>0.005</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <plugin name="world_state"
+            filename="libgazebo_ros_state.so">
+      <ros>
+        <namespace>/gazebo</namespace>
+      </ros>
+      <update_rate>20.0</update_rate>
+    </plugin>
+
+  </world>
+</sdf>
