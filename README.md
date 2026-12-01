@@ -55,6 +55,58 @@ w7_imitation/
 
 ## 安装
 
+### 安装 ROS 2 Humble
+
+本项目使用 Ubuntu 22.04 和 ROS 2 Humble。如果系统尚未安装 ROS 2，先执行：
+
+```bash
+sudo apt update
+sudo apt install -y locales software-properties-common curl
+
+sudo locale-gen en_US en_US.UTF-8
+sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+export LANG=en_US.UTF-8
+
+sudo add-apt-repository universe
+sudo apt update
+```
+
+添加 ROS 2 官方软件源：
+
+```bash
+ROS_APT_SOURCE_VERSION=$(
+  curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest |
+  grep -F "tag_name" |
+  awk -F\" '{print $4}'
+)
+
+curl -L -o /tmp/ros2-apt-source.deb \
+  "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release && echo "$VERSION_CODENAME")_all.deb"
+
+sudo dpkg -i /tmp/ros2-apt-source.deb
+sudo apt update
+```
+
+安装 ROS 2 Humble 桌面版和开发工具：
+
+```bash
+sudo apt install -y ros-humble-desktop ros-dev-tools
+```
+
+加载 ROS 2 环境：
+
+```bash
+source /opt/ros/humble/setup.bash
+```
+
+可选：让以后打开终端时自动加载 ROS 2：
+
+```bash
+echo 'source /opt/ros/humble/setup.bash' >> "$HOME/.bashrc"
+```
+
+详细安装说明见 [ROS 2 Humble 官方文档](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)。
+
 将仓库克隆到 ROS 2 工作空间：
 
 ```bash
