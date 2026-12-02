@@ -72,6 +72,7 @@ sudo apt update
 ```
 
 添加 ROS 2 官方软件源：
+下面的命令会从 GitHub 查询 `ros-apt-source` 软件源配置包的最新版本号，并暂时保存到当前终端的 `ROS_APT_SOURCE_VERSION` 变量中。下一条命令会使用这个版本号下载安装包。它不是 ROS 2 的发行版名称，关闭终端后该变量会消失。
 
 ```bash
 ROS_APT_SOURCE_VERSION=$(
@@ -88,6 +89,7 @@ sudo apt update
 ```
 
 安装 ROS 2 Humble 桌面版和开发工具：
+本项目使用 ROS 2 Humble。真正指定 ROS 2 发行版的是下面安装命令中的 `humble`，它与前面的 `ROS_APT_SOURCE_VERSION` 不是同一种版本：
 
 ```bash
 sudo apt install -y ros-humble-desktop ros-dev-tools
