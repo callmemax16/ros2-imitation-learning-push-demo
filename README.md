@@ -101,6 +101,15 @@ sudo apt install -y ros-humble-desktop ros-dev-tools
 source /opt/ros/humble/setup.bash
 ```
 
+首次使用 `rosdep` 时初始化依赖数据库：
+
+```bash
+sudo rosdep init
+rosdep update
+```
+
+如果 `sudo rosdep init` 提示已经初始化，直接继续执行 `rosdep update`。
+
 可选：让以后打开终端时自动加载 ROS 2：
 
 ```bash
@@ -139,10 +148,18 @@ source /opt/ros/humble/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 ```
 
-安装训练需要的 Python 包：
+安装本项目已验证的 CPU 版 PyTorch 和 Matplotlib：
 
 ```bash
-python3 -m pip install --user torch matplotlib
+python3 -m pip install --user torch==2.11.0 \
+  --index-url https://download.pytorch.org/whl/cpu
+python3 -m pip install --user matplotlib
+```
+
+确认 PyTorch 使用 CPU 版本：
+
+```bash
+python3 -c "import torch; print(torch.__version__); print('CUDA可用:', torch.cuda.is_available())"
 ```
 
 构建并加载工作空间：
