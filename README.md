@@ -109,9 +109,9 @@ echo 'source /opt/ros/humble/setup.bash' >> "$HOME/.bashrc"
 
 详细安装说明见 [ROS 2 Humble 官方文档](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)。
 
-将仓库克隆到 ROS 2 工作空间：
+### 将仓库克隆到 ROS 2 工作空间
 
-### 使用 HTTPS 克隆
+#### 使用 HTTPS 克隆
 
 适合普通使用者，不需要配置SSH密钥：
 
@@ -120,7 +120,7 @@ cd "$HOME/ros2_ws/src"
 git clone https://github.com/callmemax16/ros2-imitation-learning-push-demo.git w7_imitation
 ```
 
-### 使用 SSH 克隆
+#### 使用 SSH 克隆
 
 适合已经在GitHub配置SSH公钥的使用者：
 
